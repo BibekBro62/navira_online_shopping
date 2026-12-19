@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/*
+ * NAVIRA design system — Tailwind v4 CSS-first theme.
+ * Porcelain, sage & clay palette (all neutrals share a warm undertone):
+ *   60% porcelain surface · 30% soft espresso ink + warm taupe type and
+ *   deep-sage statement surfaces · 10% clay-terracotta accent with light
+ *   antique brass reserved for dark-surface highlights.
+ * eSewa brand green is reserved exclusively for its payment CTA; deep brick
+ * is reserved for sale semantics. Admin keeps warm canvas + ink-navy accent.
+ */
+@theme {
+  --color-alabaster: #fdfbf6;
+  --color-cream: #f4ede1;
+  /* Deep sage — token name kept (`obsidian`) so every dark surface
+     (hero, footer, announcement bar, dark buttons) becomes sage at once. */
+  --color-obsidian: #33402f;
+  --color-sage: #33402f;
+  --color-charcoal: #29241e;
+  --color-fog: #756a5d;
+  --color-line: #e7dec9;
+  /* Clay terracotta primary accent — token names kept (`rust`) so every
+     existing accent utility inherits it. Light brass for dark surfaces. */
+  --color-rust: #b34a32;
+  --color-rust-deep: #8f3a24;
+  --color-brass: #cba35c;
+  --color-brass-deep: #a67c2e;
+  --color-esewa: #60bb46;
+  --color-esewa-deep: #4a9a38;
+  --color-sale: #b42318;
+
+  /* Admin portal palette (Phase 5) — warm canvas, muted ink-navy accent */
+  --color-admin-canvas: #f6f3ee;
+  --color-admin-indigo: #3e4a6b;
+  --color-admin-indigo-deep: #303b57;
+
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-system, system-ui, sans-serif;
+
+  --animate-marquee: marquee 34s linear infinite;
+  --animate-shimmer: shimmer 1.7s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: -400px 0;
+    }
+    to {
+      background-position: 400px 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-alabaster font-sans text-charcoal antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-rust text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-rust;
+  }
+
+  /* Lenis smooth-scroll recommended base rules */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .animate-marquee {
+      animation: none;
+    }
+  }
+}
+
+@layer utilities {
+  /* Subtle film-grain texture (SVG turbulence) for photographic surfaces */
+  .grain-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+  /* Hollow editorial watermark text */
+  .text-outline {
+    -webkit-text-stroke: 1px rgb(250 249 246 / 0.22);
+    color: transparent;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

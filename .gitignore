@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# builds
+client/dist/
+server/dist/
+build/
+out/
+
+# env (templates are tracked, real env files are not)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# logs & runtime
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# coverage & tooling
+coverage/
+.vite/
+.turbo/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
